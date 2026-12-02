@@ -7,10 +7,10 @@ import zipfile
 import os
 
 # --- KONFIGURACJA ---
-st.set_page_config(page_title="QR Generator - program Biznes", page_icon="🛡️", layout="centered")
+st.set_page_config(page_title="QR Generator - Program Biznes", page_icon="🛡️", layout="centered")
 
-TOP_TEXT = "program Biznes"
-BOTTOM_TEXT = "Pamiętaj, aby zeskanować aplikację BPme."
+TOP_TEXT = "Program Biznes"
+BOTTOM_TEXT = "Pamiętaj, aby zeskanować aplikację BPme"
 
 def generate_pdf(qr_code_data, has_fonts):
     pdf = FPDF(unit="mm", format=(100, 100))
@@ -28,7 +28,7 @@ def generate_pdf(qr_code_data, has_fonts):
     # Nagłówek nad kodem QR
     pdf.set_font(font_bold, "B", 19)
     pdf.set_y(13)
-    header_txt = TOP_TEXT if has_fonts else "program Biznes"
+    header_txt = TOP_TEXT if has_fonts else "Program Biznes"
     pdf.cell(0, 10, txt=header_txt, ln=True, align='C')
     
     # QR Code
@@ -43,16 +43,16 @@ def generate_pdf(qr_code_data, has_fonts):
     pdf.set_y(83)
     if has_fonts:
         pdf.cell(0, 5, txt="Pamiętaj, aby zeskanować", ln=True, align='C')
-        pdf.cell(0, 5, txt="aplikację BPme.", ln=True, align='C')
+        pdf.cell(0, 5, txt="aplikację BPme", ln=True, align='C')
     else:
         pdf.cell(0, 5, txt="Pamietaj, aby zeskanowac", ln=True, align='C')
-        pdf.cell(0, 5, txt="aplikacje BPme.", ln=True, align='C')
+        pdf.cell(0, 5, txt="aplikacje BPme", ln=True, align='C')
     
     return pdf.output()
 
 # --- LOGIKA APLIKACJI ---
 
-st.title("🚀 QR Generator – program Biznes")
+st.title("🚀 QR Generator – Program Biznes")
 st.markdown("---")
 
 has_fonts = os.path.exists("DejaVuSans.ttf") and os.path.exists("DejaVuSans-Bold.ttf")
