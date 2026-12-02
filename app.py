@@ -7,9 +7,9 @@ import zipfile
 import os
 
 # --- KONFIGURACJA ---
-st.set_page_config(page_title="QR Generator - Mycie program Biznes", page_icon="🛡️", layout="centered")
+st.set_page_config(page_title="QR Generator - program Biznes", page_icon="🛡️", layout="centered")
 
-TOP_TEXT = "Mycie program Biznes"
+TOP_TEXT = "program Biznes"
 BOTTOM_TEXT = "Pamiętaj, aby zeskanować aplikację BPme."
 
 def generate_pdf(qr_code_data, has_fonts):
@@ -26,9 +26,9 @@ def generate_pdf(qr_code_data, has_fonts):
     pdf.add_page()
     
     # Nagłówek nad kodem QR
-    pdf.set_font(font_bold, "B", 16)
+    pdf.set_font(font_bold, "B", 19)
     pdf.set_y(13)
-    header_txt = TOP_TEXT if has_fonts else "Mycie program Biznes"
+    header_txt = TOP_TEXT if has_fonts else "program Biznes"
     pdf.cell(0, 10, txt=header_txt, ln=True, align='C')
     
     # QR Code
@@ -52,7 +52,7 @@ def generate_pdf(qr_code_data, has_fonts):
 
 # --- LOGIKA APLIKACJI ---
 
-st.title("🚀 QR Generator – Mycie program Biznes")
+st.title("🚀 QR Generator – program Biznes")
 st.markdown("---")
 
 has_fonts = os.path.exists("DejaVuSans.ttf") and os.path.exists("DejaVuSans-Bold.ttf")
@@ -124,7 +124,7 @@ if uploaded_file:
             st.download_button(
                 label=f"✅ POBIERZ PACZKĘ {st.session_state['last_batch']}",
                 data=st.session_state['ready_zip'],
-                file_name=f"kody_qr_mycie_biznes_partia_{st.session_state['last_batch']}.zip",
+                file_name=f"kody_qr_program_biznes_partia_{st.session_state['last_batch']}.zip",
                 mime="application/zip",
                 use_container_width=True
             )
